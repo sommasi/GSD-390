@@ -56,6 +56,13 @@ public class RepCounter : MonoBehaviour
     // update runs every frame
     void Update()
     {
+        // singleton: ask the gamemanager if the game is running (start screen / paused / game over = do nothing)
+        // the null check is so this still works by itself in a scene w/o a gamemanager
+        if (GameManager.Instance != null && !GameManager.Instance.IsPlaying())
+        {
+            return;
+        }
+
         // new input system bc input.getkeydown breaks in unity 6
         if (Keyboard.current != null && Keyboard.current.spaceKey.wasPressedThisFrame)
         {
