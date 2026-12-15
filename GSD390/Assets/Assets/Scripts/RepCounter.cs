@@ -27,6 +27,12 @@ public class RepCounter : MonoBehaviour
     [SerializeField, Range(0.5f, 3f)] private float liftHeight = 1.5f;
     [SerializeField, Range(0.5f, 10f)] private float dropSpeed = 3f;
 
+    // the plates on the ends of the bar, they get bigger when the weight goes up
+    [SerializeField] private Transform[] plates;
+
+    // heavier weight = each rep costs more stamina
+    private float weight = 1f;
+
     public int Reps { get; private set; }
     public float Stamina { get; private set; }
     public float MaxStamina { get { return maxStamina; } }
@@ -97,7 +103,7 @@ public class RepCounter : MonoBehaviour
             return;
         }
 
-        Stamina = Mathf.Clamp(Stamina - staminaPerRep, 0f, maxStamina);
+        Stamina = Mathf.Clamp(Stamina - staminaPerRep * weight, 0f, maxStamina);
         Reps++;
         TotalReps++;
         transform.position = startPos + Vector3.up * liftHeight;
@@ -106,9 +112,31 @@ public class RepCounter : MonoBehaviour
         OnRep?.Invoke(Reps);
 
         // not enough stamina for another rep = tired
-        if (Stamina < staminaPerRep)
+        if (Stamina < staminaPerRep * weight)
         {
             IsTired = true;
         }
+    }
+
+    // gamemanager calls this at the start of every set
+    public void SetWeight(float w)
+    {
+        weight = w;
+        // the bar itself is stretched, so divide by its scale or the plates come out squished
+        Vector3 barScale = transform.localScale;
+        foreach (Transform plate in plates)
+        {
+            // scale the plates so you can actually see its heavier
+            plate.localScale = new Vector3(0.15f / barScale.x, 0.7f * w / barScale.y, 0.7f * w / barScale.z);
+        }
+    }
+
+    // rest between sets: full stamina, reps back to 0, bar back down
+    public void Refill()
+    {
+        Stamina = maxStamina;
+        IsTired = false;
+        Reps = 0;
+        transform.position = startPos;
     }
 }

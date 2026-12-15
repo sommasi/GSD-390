@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8dbbdade1155d4bd285b32b518a79e30, type: 3}
+  m_Name: DefaultWorkout
+  m_EditorClassIdentifier: Assembly-CSharp::WorkoutPlan
+  sets:
+  - reps: 8
+    timeLimit: 15
+    weight: 1
+  - reps: 10
+    timeLimit: 18
+    weight: 1.3
+  - reps: 12
+    timeLimit: 22
+    weight: 1.6
+  restTime: 4
